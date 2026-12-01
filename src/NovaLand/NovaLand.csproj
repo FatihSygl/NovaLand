@@ -7,7 +7,7 @@
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>1.4.11</Version>
+    <Version>1.4.12</Version>
     <AssemblyName>NovaLand</AssemblyName>
     <Product>NovaLand</Product>
     <Title>NovaLand</Title>
@@ -19,6 +19,8 @@
     <Resource Include="Assets/AppIcon.ico" />
     <Resource Include="Assets/Logo.png" />
     <EmbeddedResource Include="Assets/SchoolMeals2026-11.json" LogicalName="NovaIsland.SchoolMeals2026-11.json" />
+    <EmbeddedResource Include="Assets/SchoolMeals2026-12.json" LogicalName="NovaIsland.SchoolMeals2026-12.json" />
+    <EmbeddedResource Include="Assets/DormMeals2026-12.json" LogicalName="NovaIsland.DormMeals2026-12.json" />
     <PackageReference Include="NAudio" Version="2.2.1" />
     <PackageReference Include="System.Management" Version="10.0.0" />
   </ItemGroup>

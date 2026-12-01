@@ -9,6 +9,7 @@ internal static class DailyMealMenus
     public const string DormSourceUrl = "https://kepce.org/ankara";
 
     private static readonly Lazy<Dictionary<DateOnly, SchoolMenu>> SchoolMenus = new(LoadSchoolMenus);
+    private static readonly Lazy<Dictionary<DateOnly, DormMenu>> DormMenus = new(() => LoadMenus<DormMenu>("NovaIsland.DormMeals"));
     private static readonly HttpClient Client = new()
     {
         Timeout = TimeSpan.FromSeconds(8),
@@ -28,6 +29,9 @@ internal static class DailyMealMenus
 
     public static async Task<DormMenu> GetDormAsync(DateOnly day, CancellationToken cancellationToken)
     {
+        cancellationToken.ThrowIfCancellationRequested();
+        if (DormMenus.Value.TryGetValue(day, out var saved)) return saved;
+
         string date = day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
         var json = await Client.GetStringAsync($"https://kepce.org/api/v1/menus?city=ankara&date={date}", cancellationToken)
             .ConfigureAwait(false);
@@ -38,10 +42,22 @@ internal static class DailyMealMenus
             FormatMeal(matching.FirstOrDefault(meal => meal.MealType == "dinner")));
     }
 
-    private static Dictionary<DateOnly, SchoolMenu> LoadSchoolMenus()
+    private static Dictionary<DateOnly, SchoolMenu> LoadSchoolMenus() => LoadMenus<SchoolMenu>("NovaIsland.SchoolMeals");
+
+    private static Dictionary<DateOnly, T> LoadMenus<T>(string prefix)
     {
-        using var resource = typeof(DailyMealMenus).Assembly.GetManifestResourceStream("NovaIsland.SchoolMeals2026-11.json");
-        return resource is null ? [] : JsonSerializer.Deserialize<Dictionary<DateOnly, SchoolMenu>>(resource) ?? [];
+        var assembly = typeof(DailyMealMenus).Assembly;
+        var menus = new Dictionary<DateOnly, T>();
+        foreach (var name in assembly.GetManifestResourceNames().Where(name =>
+            name.StartsWith(prefix, StringComparison.Ordinal) && name.EndsWith(".json", StringComparison.Ordinal)))
+        {
+            using var resource = assembly.GetManifestResourceStream(name);
+            if (resource is null) continue;
+            var month = JsonSerializer.Deserialize<Dictionary<DateOnly, T>>(resource);
+            if (month is null) continue;
+            foreach (var entry in month) menus[entry.Key] = entry.Value;
+        }
+        return menus;
     }
 
     private static string[]? FormatMeal(ApiMeal? meal)
