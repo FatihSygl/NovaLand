@@ -36,6 +36,8 @@ public partial class MainWindow
     private void RefreshMeals()
     {
         DateOnly day = CurrentMealDay;
+        MealPreviousDay.IsEnabled = day > DateOnly.MinValue;
+        MealNextDay.IsEnabled = day < DateOnly.MaxValue;
         if (day != _mealDay)
         {
             _mealDay = day;
@@ -144,6 +146,16 @@ public partial class MainWindow
     }
 
     private void MealToday_Click(object sender, RoutedEventArgs e) => SelectMealDay(AnkaraToday());
+
+    private void MealAdjacentDay_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not System.Windows.Controls.Button { Tag: string direction }) return;
+        var day = CurrentMealDay;
+        if (direction == "-1" && day > DateOnly.MinValue)
+            SelectMealDay(day.AddDays(-1));
+        else if (direction == "1" && day < DateOnly.MaxValue)
+            SelectMealDay(day.AddDays(1));
+    }
 
     private void SelectMealDay(DateOnly day)
     {
