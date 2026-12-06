@@ -17,6 +17,7 @@ public sealed class LocalSettings
     public bool StartWithWindows { get; set; } = false;
     public bool AlwaysOnTop { get; set; } = true;
     public bool AutoHide { get; set; } = true;
+    public bool? WinterThemeEnabled { get; set; }
     public bool CaptureClipboard { get; set; } = true;
     public bool MealsEnabled { get; set; }
     public List<string> FilePaths { get; set; } = new();

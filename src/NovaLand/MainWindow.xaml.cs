@@ -100,6 +100,8 @@ public partial class MainWindow : Window
     {
         _settings = SettingsStore.Load();
         InitializeComponent();
+        WinterThemeCheck.IsChecked = _settings.WinterThemeEnabled ?? (DateTime.Now.Month is 12 or 1);
+        ApplyWinterTheme();
         _waveBars = [Wave1, Wave2, Wave3, Wave4];
         UtilityWindowStyle.Attach(this);
         InitializePlacement();
@@ -769,6 +771,17 @@ public partial class MainWindow : Window
         if (!_settings.CaptureClipboard) { _clipboardHistory.Clear(); _images.Clear(); _documents.Clear(); }
         else { _screenshots.Reset(); _ = ScanScreenshotsAsync(); }
         RefreshClipboardCaptureState();
+        SaveSettings();
+    }
+    private void ApplyWinterTheme()
+    {
+        WinterDecorations.Visibility = WinterThemeCheck.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+    }
+    private void WinterThemeCheck_Changed(object sender, RoutedEventArgs e)
+    {
+        if (!_ready) return;
+        _settings.WinterThemeEnabled = WinterThemeCheck.IsChecked == true;
+        ApplyWinterTheme();
         SaveSettings();
     }
     private void AutoHideCheck_Changed(object sender, RoutedEventArgs e)

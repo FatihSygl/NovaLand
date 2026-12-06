@@ -1226,6 +1226,8 @@
           <CheckBox x:Name="FullscreenCheck" Content="Tam ekranda tamamen gizlen" Checked="FullscreenCheck_Changed" Unchecked="FullscreenCheck_Changed" Margin="0"/>
           <Border Height="0.5" Background="#252529" />
           <CheckBox x:Name="StartupCheck" Content="Windows ile başlat" Checked="StartupCheck_Changed" Unchecked="StartupCheck_Changed" Margin="0" />
+          <Border Height="0.5" Background="#252529" />
+          <CheckBox x:Name="WinterThemeCheck" Content="Kış teması" Checked="WinterThemeCheck_Changed" Unchecked="WinterThemeCheck_Changed" Margin="0" ToolTip="Kar ve küçük yılbaşı süsleri" />
          </StackPanel>
         </Border>
         <TextBlock Text="GÜNLÜK KULLANIM" Style="{StaticResource SectionLabel}" Margin="2,12,0,8" />
@@ -1302,6 +1304,30 @@
       </Grid>
      </Border>
      <TextBlock x:Name="StatusText" Grid.Row="2" FontSize="9" Foreground="#9797A2" TextTrimming="CharacterEllipsis" Margin="0,4,0,0"><TextBlock.Style><Style TargetType="TextBlock"><Style.Triggers><Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed"/></Trigger></Style.Triggers></Style></TextBlock.Style></TextBlock>
+    </Grid>
+    <Grid x:Name="WinterDecorations" Grid.RowSpan="2" Panel.ZIndex="5" IsHitTestVisible="False" Visibility="Collapsed">
+     <!-- Static vector accents: no timers or hit targets. -->
+     <Viewbox Width="52" Height="6" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="25,0,0,1" Stretch="Fill" Opacity="0.85">
+      <Canvas Width="52" Height="6">
+       <Path Data="M0,6 Q4,4 9,4 Q15,0 22,2 Q27,4 32,3 Q40,1 45,4 Q49,5 52,6 Z" Fill="#A4B8CA"/>
+       <Path Data="M0,6 Q8,4 12,3 Q17,0 22,2 Q28,5 34,3 Q40,2 45,4 Q49,5 52,6 Z" Fill="#E8F1FA" Opacity="0.88"/>
+      </Canvas>
+     </Viewbox>
+     <Viewbox Width="38" Height="5" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,25,1" Stretch="Fill" Opacity="0.82">
+      <Canvas Width="38" Height="5">
+       <Path Data="M0,5 Q6,4 11,2 Q16,0 21,2 Q25,3 29,2 Q34,2 38,5 Z" Fill="#DCEAF5"/>
+      </Canvas>
+     </Viewbox>
+     <Viewbox Width="16" Height="12" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="24,1,0,0">
+      <Canvas Width="24" Height="18">
+       <Path Data="M3,12 Q4,3 12,2 Q19,0 21,8 L19,10 Q16,5 14,7 L16,13 Z" Fill="#C94E55"/>
+       <Path Data="M4,10 Q9,9 17,11 L17,15 Q10,13 3,15 Z" Fill="#F2F3F5"/>
+       <Ellipse Canvas.Left="18" Canvas.Top="7" Width="5" Height="5" Fill="#F2F3F5"/>
+      </Canvas>
+     </Viewbox>
+     <Viewbox Width="8" Height="8" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,3,23,0" Opacity="0.7">
+      <Path Data="M6,0 V12 M0.8,3 L11.2,9 M0.8,9 L11.2,3 M4,2 L6,4 8,2 M4,10 L6,8 8,10" Stroke="#C9DCEB" StrokeThickness="0.9" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+     </Viewbox>
     </Grid>
    </Grid>
   </Border>
