@@ -25,11 +25,13 @@ public partial class MainWindow
         EdgeHideScale.BeginAnimation(ScaleTransform.ScaleYProperty, null);
         EdgeHideScale.ScaleX = EdgeHideScale.ScaleY = 1;
         Shell.IsHitTestVisible = true;
+        ApplyWinterTheme();
         UpdateEdgeHandle();
     }
     private void AnimateEdgeVisibility(bool hidden)
     {
         if (!IsSideDock) { ResetEdgeVisibility(); return; }
+        ApplyWinterTheme();
         _edgeMotionUntil = DateTimeOffset.UtcNow.AddMilliseconds(360);
         UpdateEdgeHandle();
         Shell.IsHitTestVisible = !hidden;

@@ -235,7 +235,7 @@
       <TextBlock x:Name="IdleClock" Grid.Column="3" Foreground="#F5F5F7" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="26" FontWeight="Light" Typography.NumeralAlignment="Tabular" VerticalAlignment="Center"/>
      </Grid>
      <Image x:Name="HeaderBrand" Source="Assets/Logo.png" Width="18" Height="18" Margin="0,0,9,0" Visibility="Collapsed" IsHitTestVisible="False"/>
-     <Border x:Name="FocusCompactIcon" Width="27" Height="27" Background="#262628" CornerRadius="9" Margin="0,0,10,0" Visibility="Collapsed" IsHitTestVisible="False"><Path Data="M8,2 L14,2 M11,2 L11,5 M11,9 L11,14 14,16 M11,5 A8,8 0 1 1 10.99,5" Stroke="#D1D1D6" StrokeThickness="1.5" Width="16" Height="19" Stretch="Uniform"/></Border>
+     <Border x:Name="FocusCompactIcon" Width="27" Height="27" Background="#262628" CornerRadius="9" Margin="0,0,10,0" Visibility="Collapsed" IsHitTestVisible="False"><Path Data="M12,3 A9,9 0 0 1 12,21 A9,9 0 0 1 12,3 Z M12,7 V12 L15.5,14" Stroke="#D1D1D6" StrokeThickness="1.65" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Width="17" Height="17" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
      <Border x:Name="FocusMiniTrack" Height="2" Background="#29232F" CornerRadius="1" Grid.ColumnSpan="3" VerticalAlignment="Bottom" Margin="0,0,0,2" Visibility="Collapsed" IsHitTestVisible="False"><Border x:Name="FocusMiniFill" HorizontalAlignment="Left" Width="0" Background="#D1D1D6" CornerRadius="1"/></Border>
      <Path x:Name="NoticeIcon" Grid.Column="0" Data="M5,17 L19,17 17,14 17,9 A5,5 0 0 0 7,9 L7,14 Z M10,20 A2,2 0 0 0 14,20" Stroke="#F0BB82" StrokeThickness="1.8" Width="19" Height="21" Stretch="Uniform" Margin="0,0,11,0" Visibility="Collapsed" />
      <Border x:Name="MiniArtwork" Width="25" Height="25" CornerRadius="7" Background="#202022" Margin="0,0,11,0" Visibility="Collapsed">
@@ -901,7 +901,7 @@
                 </Style>
                </TextBlock.Style>
               </TextBlock>
-              <Button Grid.Column="2" Width="28" Height="28" Padding="6" Style="{StaticResource GhostButton}" VerticalAlignment="Top" Click="TodoFocus_Click" ToolTip="Bu göreve odaklan" AutomationProperties.Name="Bu göreve odaklan"><Path Data="M8,3 L8,1 14,1 14,3 M11,7 L11,12 14,14 M11,4 A8,8 0 1 1 10.99,4" Stroke="#A1A1AA" StrokeThickness="1.5" Width="16" Height="18" Stretch="Uniform"/></Button>
+              <Button Grid.Column="2" Width="28" Height="28" Padding="6" Style="{StaticResource GhostButton}" VerticalAlignment="Top" Click="TodoFocus_Click" ToolTip="Bu göreve odaklan" AutomationProperties.Name="Bu göreve odaklan"><Path Data="M12,3 A9,9 0 0 1 12,21 A9,9 0 0 1 12,3 Z M12,7 V12 L15.5,14" Stroke="#A1A1AA" StrokeThickness="1.65" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Width="16" Height="16" Stretch="Uniform"/></Button>
               <Button Grid.Column="3" Width="27" Height="25" Padding="6" Style="{StaticResource Chip}" Background="Transparent" VerticalAlignment="Top" ToolTip="Görevi sil" Click="TodoDelete_Click">
                <Path Data="M5,6 L19,6 M9,6 L9,3 15,3 15,6 M7,6 L8,21 16,21 17,6 M10,10 L10,17 M14,10 L14,17" Stroke="#8E8E93" StrokeThickness="1.6" Width="12" Height="15" Stretch="Uniform" />
               </Button>
@@ -1279,7 +1279,7 @@
         <Path Data="M9,17 V5 L20,3 V15 M9,8 L20,6 M9,17 C9,19 3,21 3,17 C3,14 9,14 9,17 M20,15 C20,17 14,19 14,15 C14,12 20,12 20,15" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.65" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Width="18" Height="18" Stretch="Uniform" />
        </Button>
        <Button x:Name="FocusTab" Tag="Focus" Style="{StaticResource DockTab}" Click="Tab_Click" ToolTip="Odak">
-        <Path Data="M12,3 A9,9 0 1 1 3,12 M3,3 L3,8 8,8 M12,7 L12,12 15,14" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.65" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Width="18" Height="18" Stretch="Uniform" />
+        <Path Data="M12,3 A9,9 0 0 1 12,21 A9,9 0 0 1 12,3 Z M12,7 V12 L15.5,14" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.65" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Width="18" Height="18" Stretch="Uniform" />
        </Button>
        <Button x:Name="TodoTab" Tag="Todo" Style="{StaticResource DockTab}" Click="Tab_Click" ToolTip="Yapılacaklar">
         <Path Data="M3,6 L5,8 8,4 M11,6 L21,6 M3,14 L5,16 8,12 M11,14 L21,14 M11,21 L21,21" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="18" Height="18" Stretch="Uniform" />

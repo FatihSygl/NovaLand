@@ -776,7 +776,7 @@ public partial class MainWindow : Window
     }
     private void ApplyWinterTheme()
     {
-        WinterDecorations.Visibility = WinterThemeCheck.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        WinterDecorations.Visibility = WinterThemeCheck.IsChecked == true && !_dockHidden ? Visibility.Visible : Visibility.Collapsed;
         WinterCompactDecorations.Visibility = _expanded ? Visibility.Collapsed : Visibility.Visible;
         WinterExpandedDecorations.Visibility = _expanded ? Visibility.Visible : Visibility.Collapsed;
     }
