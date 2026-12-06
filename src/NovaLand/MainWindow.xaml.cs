@@ -332,6 +332,7 @@ public partial class MainWindow : Window
         if (!expanded && _tab == "Meals") CloseMealCalendar();
         if (_expanded == expanded) return;
         _expanded = expanded;
+        ApplyWinterTheme();
         if (expanded && _tab == "Meals") RefreshMeals();
         SyncActivityPause();
         if (expanded) RevealFromEdge();
@@ -776,6 +777,8 @@ public partial class MainWindow : Window
     private void ApplyWinterTheme()
     {
         WinterDecorations.Visibility = WinterThemeCheck.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        WinterCompactDecorations.Visibility = _expanded ? Visibility.Collapsed : Visibility.Visible;
+        WinterExpandedDecorations.Visibility = _expanded ? Visibility.Visible : Visibility.Collapsed;
     }
     private void WinterThemeCheck_Changed(object sender, RoutedEventArgs e)
     {
