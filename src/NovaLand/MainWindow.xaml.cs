@@ -100,8 +100,6 @@ public partial class MainWindow : Window
     {
         _settings = SettingsStore.Load();
         InitializeComponent();
-        WinterThemeCheck.IsChecked = _settings.WinterThemeEnabled ?? (DateTime.Now.Month is 12 or 1);
-        ApplyWinterTheme();
         _waveBars = [Wave1, Wave2, Wave3, Wave4];
         UtilityWindowStyle.Attach(this);
         InitializePlacement();
@@ -332,7 +330,6 @@ public partial class MainWindow : Window
         if (!expanded && _tab == "Meals") CloseMealCalendar();
         if (_expanded == expanded) return;
         _expanded = expanded;
-        ApplyWinterTheme();
         if (expanded && _tab == "Meals") RefreshMeals();
         SyncActivityPause();
         if (expanded) RevealFromEdge();
@@ -772,19 +769,6 @@ public partial class MainWindow : Window
         if (!_settings.CaptureClipboard) { _clipboardHistory.Clear(); _images.Clear(); _documents.Clear(); }
         else { _screenshots.Reset(); _ = ScanScreenshotsAsync(); }
         RefreshClipboardCaptureState();
-        SaveSettings();
-    }
-    private void ApplyWinterTheme()
-    {
-        WinterDecorations.Visibility = WinterThemeCheck.IsChecked == true && !_dockHidden ? Visibility.Visible : Visibility.Collapsed;
-        WinterCompactDecorations.Visibility = _expanded ? Visibility.Collapsed : Visibility.Visible;
-        WinterExpandedDecorations.Visibility = _expanded ? Visibility.Visible : Visibility.Collapsed;
-    }
-    private void WinterThemeCheck_Changed(object sender, RoutedEventArgs e)
-    {
-        if (!_ready) return;
-        _settings.WinterThemeEnabled = WinterThemeCheck.IsChecked == true;
-        ApplyWinterTheme();
         SaveSettings();
     }
     private void AutoHideCheck_Changed(object sender, RoutedEventArgs e)
