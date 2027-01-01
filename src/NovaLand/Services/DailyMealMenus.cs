@@ -8,6 +8,9 @@ internal static class DailyMealMenus
 {
     public const string DormSourceUrl = "https://kepce.org/ankara";
 
+    public static string GetDormSourceUrl(DateOnly day) =>
+        day.Year == 2027 && day.Month == 1 ? "https://kykyemek.com/" : DormSourceUrl;
+
     private static readonly Lazy<Dictionary<DateOnly, SchoolMenu>> SchoolMenus = new(LoadSchoolMenus);
     private static readonly Lazy<Dictionary<DateOnly, DormMenu>> DormMenus = new(() => LoadMenus<DormMenu>("NovaIsland.DormMeals"));
     private static readonly HttpClient Client = new()

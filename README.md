@@ -17,6 +17,15 @@ Pano, görev ve cihaz içerikleri sunucuya gönderilmez.
 
 ## Geliştirme
 
+### Ocak 2027 yemek listesi (1.4.18)
+
+Ankara KYK kahvaltı ve akşam menüleri 1–31 Ocak 2027 için çevrimdışı kullanılabilir.
+Kaynak: [kykyemek.com](https://kykyemek.com/), il seçimi **Ankara**, Ocak 2027;
+1 Ocak 2027 tarihinde kontrol edildi. Alternatif yemekler kaynakta birlikte
+verildiği biçimde korunur. Ocak menüsünün kaynak düğmesi bu siteyi açar;
+sitede Ankara ilini seçmek gerekir. Önceki ayların menüleri korunur.
+Ankara Üniversitesi için Ocak listesi henüz doğrulanamadığından eklenmemiştir.
+
 Kaynak: `src/NovaLand`. `.NET 10 SDK` ile:
 
 ```sh

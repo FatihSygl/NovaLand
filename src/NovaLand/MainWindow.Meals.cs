@@ -46,6 +46,8 @@ public partial class MainWindow
             _dormRetryAt = default;
             MealsTitle.Text = day == AnkaraToday() ? "Bugünün menüsü" : "Günün menüsü";
             MealsDateText.Text = day.ToString("d MMMM yyyy, dddd", TurkishCulture);
+            string dormSource = DailyMealMenus.GetDormSourceUrl(day);
+            MealSourceButton.Content = $"Kaynak: {new Uri(dormSource).Host} ↗";
             if (MealsCalendar.Visibility == Visibility.Visible) RenderMealCalendar();
             var school = DailyMealMenus.GetSchool(day);
             SchoolLunchDishes.ItemsSource = MealRows(SplitSchoolDishes(school?.Lunch));
@@ -185,7 +187,7 @@ public partial class MainWindow
 
     private void MealSource_Click(object sender, RoutedEventArgs e)
     {
-        try { Process.Start(new ProcessStartInfo(DailyMealMenus.DormSourceUrl) { UseShellExecute = true }); }
+        try { Process.Start(new ProcessStartInfo(DailyMealMenus.GetDormSourceUrl(CurrentMealDay)) { UseShellExecute = true }); }
         catch (System.ComponentModel.Win32Exception) { StatusText.Text = "Menü kaynağı açılamadı."; }
     }
 }

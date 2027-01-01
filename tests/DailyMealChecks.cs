@@ -24,6 +24,26 @@ internal static class DailyMealChecks
             assert(dorm.Breakfast is { Length: >= 4 } && dorm.Dinner is { Length: >= 4 },
                 $"Both Ankara dorm meals are available without a network request on {day:yyyy-MM-dd}");
         }
+        for (int number = 1; number <= 31; number++)
+        {
+            var day = new DateOnly(2027, 1, number);
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(1));
+            var dorm = await DailyMealMenus.GetDormAsync(day, timeout.Token);
+            assert(dorm.Breakfast is { Length: 8 } && dorm.Dinner is { Length: >= 6 },
+                $"January Ankara dorm meals load offline on {day:yyyy-MM-dd}");
+        }
+        var januaryFirst = await DailyMealMenus.GetDormAsync(new DateOnly(2027, 1, 1), CancellationToken.None);
+        assert(januaryFirst.Dinner?[0] == "Tarhana Çorba/Kremalı Mantar Çorba",
+            "January starts with the published Ankara dinner");
+        var januarySecond = await DailyMealMenus.GetDormAsync(new DateOnly(2027, 1, 2), CancellationToken.None);
+        assert(januarySecond.Breakfast?[1] == "Karışık Kızartma",
+            "Use Ankara breakfast rather than the site's default Istanbul list");
+        var januaryLast = await DailyMealMenus.GetDormAsync(new DateOnly(2027, 1, 31), CancellationToken.None);
+        assert(januaryLast.Breakfast?[1] == "Armut" && januaryLast.Dinner?[2] == "Fesleğenli Penne Makarna",
+            "Keep the published month-end dishes");
+        assert(DailyMealMenus.GetDormSourceUrl(new DateOnly(2027, 1, 1)) == "https://kykyemek.com/" &&
+            DailyMealMenus.GetDormSourceUrl(new DateOnly(2026, 12, 31)) == DailyMealMenus.DormSourceUrl,
+            "Attribute each dorm month to its actual source");
         using var cancelled = new CancellationTokenSource();
         cancelled.Cancel();
         try

@@ -1203,7 +1203,7 @@
            </Grid>
           </StackPanel>
          </Border>
-         <Button Content="Kaynak: kepce.org ↗" Style="{StaticResource GhostButton}" Padding="4,5"
+         <Button x:Name="MealSourceButton" Content="Kaynak: kepce.org ↗" Style="{StaticResource GhostButton}" Padding="4,5"
                  Click="MealSource_Click" HorizontalAlignment="Right" Margin="0,3,0,0"/>
         </StackPanel>
         </StackPanel>
